@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet"
+    href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title >Register</title>
+</head>
+
+<body>
+   <div class = "bg-container">
+        <div class = "content-wrapper">
+            <h1>Create Account</h1>
+            <div class="login-card">
+                <form id="myForm">
+                    <label for="username" class="my-email">Username</label>
+                    <input id="username" placeholder="Username" class = "form-control">
+                    <p id="usernameErrMsg"></p>
+
+                    <label for="password" class="my-email">Password</label>
+                    <input id="password" type="password" placeholder="Password" class="form-control">
+                    <p id="passwordErrMsg"></p>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-success mt-3">Register</button>
+                        <button type="button" class="btn btn-success mt-3 text-center mt-3 ml-2" onclick="window.location.href='login.html'">Back</button>
+                    </div>
+                    <p id="msg"></p>
+                </form>
+            </div>
+
+        </div>
+   </div>
+
+  <script>
+    const myFormEl = document.getElementById("myForm");
+
+    const usernameEl = document.getElementById("username");
+    const usernameErrMsgEl = document.getElementById("usernameErrMsg");
+
+    const passwordEl = document.getElementById("password");
+    const passwordErrMsgEl = document.getElementById("passwordErrMsg");
+
+
+    
+    usernameEl.addEventListener("blur", () => {
+    if (usernameEl.value === "") {
+        usernameErrMsgEl.textContent = "Required*";
+        usernameErrMsgEl.classList.add("error-msg");
+    } else {
+        usernameErrMsgEl.textContent = "";
+    }
+    });
+
+    passwordEl.addEventListener("blur", () => {
+    if (passwordEl.value === "") {
+        passwordErrMsgEl.textContent = "Required*";
+        passwordErrMsgEl.classList.add("error-msg");
+    } else {
+        passwordErrMsgEl.textContent = "";
+    }
+    });
+
+
+    myFormEl.addEventListener("submit", function (event) {
+
+    event.preventDefault();  
+    const username = usernameEl.value;
+    const password = passwordEl.value;
+
+    let isValid = true;
+
+    if (username === "") {
+        usernameErrMsgEl.textContent = "Required*";
+        usernameErrMsgEl.classList.add("error-msg");
+        isValid = false;
+    }
+
+    if (password === "") {
+        passwordErrMsgEl.textContent = "Required*";
+        passwordErrMsgEl.classList.add("error-msg");
+        isValid = false;
+    }
+
+    if (!isValid) {
+        return;
+    }
+
+
+    fetch("http://localhost:5000/register", {
+        method: "POST",
+        headers: {
+        "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
+    })
+        .then(res => res.text())
+        .then(data => {
+        const msg = document.getElementById("msg");
+        msg.innerText = data;
+        if (data.includes("exists")) {
+            msg.className = "error-text";
+        } else {
+            msg.className = "success-msg";
+        }
+
+        })
+        .catch(err => console.log(err));
+
+    });
+
+</script>
+</body>
+</html>

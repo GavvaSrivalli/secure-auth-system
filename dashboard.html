@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet"
+  href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+</head>
+<body style="text-align:center; margin-top:100px;">
+  <div class = 'bg-container'>
+    <h1>🎉 Welcome to Dashboard!!</h1>
+    <div id="userData"></div>
+
+    <button type = 'button' onclick="logout()" class = 'btn btn-success mt-3'>Logout</button>
+    </div>
+
+  <script>
+    
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+    alert("Please login first");
+    window.location.href = "login.html";
+    }
+
+    fetch("http://localhost:5000/profile", {
+    headers: {
+        Authorization: "Bearer " + token
+    }
+    })
+    .then(res => res.json())   
+    .then(data => {
+    document.getElementById("userData").innerHTML =
+        `<h3>Welcome ${data.username} 🚀</h3>`;
+    });
+
+    function logout() {
+    localStorage.removeItem("token");
+    window.location.href = "login.html";
+    }
+
+  </script>
+</body>
+</html>

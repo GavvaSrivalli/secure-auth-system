@@ -1,0 +1,119 @@
+
+
+.bg-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #8EC5FC, #E0C3FC);
+}
+
+.login-card {
+    background: #ffffff;
+    padding: 25px;
+    width: 100%;
+    max-width: 380px;
+    border-radius: 14px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+
+
+.content-wrapper {
+    width: 100%;
+    max-width: 380px;
+}
+
+.heading {
+    color: black;
+    font-size: 35px;
+    font-weight: bold;
+    text-align: left;
+}
+
+.para {
+    color: black;
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+
+.my-email {
+    font-size: 18px;
+    font-family: "Roboto";
+    font-weight: bold;
+}
+
+.error-msg {
+    font-size: 18px;
+    color: red;
+    font-family: "Roboto";
+    padding-top:5px;
+}
+
+.error-text{
+    font-size: 18px;
+    color: red;
+    font-family: "Roboto";
+    text-align: center;
+    padding-top:5px;
+}
+
+.success-msg{
+    font-size: 18px;
+    color: green;
+    font-family: "Roboto";
+    text-align: center;
+    margin-top: 5px;
+}
+
+@media (max-width: 576px) {
+
+  .content-wrapper {
+    max-width: 90%;
+    padding: 10px;
+  }
+
+  .login-card {
+    padding: 18px;
+    border-radius: 12px;
+  }
+
+  .heading {
+    font-size: 26px;
+    text-align: center;
+  }
+
+  .para {
+    font-size: 16px;
+    text-align: center;
+  }
+
+  .my-email {
+    font-size: 16px;
+  }
+
+}
+
+@media (min-width: 577px) and (max-width: 992px) {
+
+  .content-wrapper {
+    max-width: 75%;
+  }
+
+  .heading {
+    font-size: 30px;
+  }
+
+  .login-card {
+    padding: 22px;
+  }
+}
+
+@media (min-width: 1200px) {
+
+  .content-wrapper {
+    max-width: 420px;
+  }
+}
